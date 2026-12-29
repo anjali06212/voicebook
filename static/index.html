@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceBook — CarePlus Clinic</title>
+  <style>
+    :root {
+      --bg: #0b1324;
+      --card: #141f35;
+      --card-inner: #0e172a;
+      --border: #283854;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --teal: #14b8a6;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #startBtn {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    #muteBtn {
+      background: #334155;
+      color: var(--text);
+    }
+
+    #muteBtn.muted {
+      background: var(--amber);
+      color: #451a03;
+    }
+
+    #stopBtn {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .dot.live {
+      background: var(--green);
+    }
+
+    .dot.listening {
+      background: var(--amber);
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+      animation: pulse 1.2s infinite;
+    }
+
+    .dot.thinking {
+      background: var(--purple);
+      box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.7);
+      animation: pulse 1.2s infinite;
+    }
+
+    .dot.speaking {
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+      }
+
+      70% {
+        box-shadow: 0 0 0 7px rgba(56, 189, 248, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+      }
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-row input {
+      flex: 1;
+      min-width: 210px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+    }
+
+    #lookupBtn {
+      background: #1e3a5f;
+      color: #e0f2fe;
+      border: 1px solid #2e5485;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    .metric {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-val {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 3px;
+      color: var(--accent);
+    }
+
+    .transcript {
+      height: 410px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 88%;
+      line-height: 1.45;
+      font-size: 0.94rem;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: #1d4ed8;
+      color: #fff;
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+    }
+
+    .msg.system {
+      align-self: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 4px 10px;
+    }
+
+    .catalog-card,
+    .booking-card,
+    .lookup-card {
+      align-self: stretch;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .catalog-greeting {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .service-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .service-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #f8fafc;
+    }
+
+    .service-price {
+      font-weight: 700;
+      color: var(--teal);
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .service-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .lang-tag {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      background: #1e293b;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .slot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .slot-pill {
+      background: #0f2942;
+      color: #bae6fd;
+      border: 1px solid #1e4976;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .slot-pill:hover {
+      background: #164e63;
+      color: #fff;
+    }
+
+    .policy-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    .booking-card {
+      border-color: #15803d;
+      background: linear-gradient(180deg, rgba(20, 83, 45, 0.25), rgba(14, 23, 42, 0.95));
+    }
+
+    .booking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .booking-badge {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid #16a34a;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .booking-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .booking-field span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .lookup-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .lookup-item:first-of-type {
+      border-top: none;
+    }
+
+    .lookup-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-mini.danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .text-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .text-bar input {
+      flex: 1;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+    }
+
+    .text-bar button {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .safety-footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 2px 8px 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="card header">
+      <div>
+        <h1>VoiceBook &mdash; CarePlus Clinic</h1>
+        <div class="subtitle">AI Receptionist</div>
+      </div>
+      <div class="controls">
+        <span class="status-pill">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">Idle</span>
+        </span>
+        <button id="startBtn">Start Call</button>
+        <button id="muteBtn" disabled>Mute Mic</button>
+        <button id="stopBtn" disabled>End Call</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="lookupForm" class="toolbar-row">
+        <input id="phoneLookupInput" type="text" placeholder="Look up bookings by phone (e.g. +91 98765 43210)" />
+        <button id="lookupBtn" type="submit">My Bookings</button>
+      </form>
+    </div>
+
+    <div class="card hud">
+      <div class="metric">
+        <div class="metric-label">VAD</div>
+        <div id="mVad" class="metric-val">-- ms</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">STT</div>
+        <div id="mStt" class="metric-val">-- ms</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">LLM TTFT</div>
+        <div id="mLlm" class="metric-val">-- ms</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">TTS TTFA</div>
+        <div id="mTts" class="metric-val">-- ms</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Total E2E</div>
+        <div id="mE2e" class="metric-val">-- ms</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="transcript" class="transcript">
+        <div class="msg system">Press "Start Call" to view consultations and speak, or use "My Bookings" above.</div>
+      </div>
+      <form id="textForm" class="text-bar">
+        <input id="textInput" type="text" placeholder="Type message or phone number (e.g. +91 98765 43210)" disabled />
+        <button id="sendTextBtn" type="submit" disabled>Send</button>
+      </form>
+    </div>
+
+    <footer class="safety-footer">
+      For medical emergencies, call 108 / 112 or visit the nearest ER.
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>

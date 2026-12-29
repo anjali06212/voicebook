@@ -1,0 +1,51 @@
+[project]
+name = "voicebook"
+version = "0.1.0"
+description = "VoiceBook: Production-grade AI phone appointment booking agent for CarePlus Clinic"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "websockets>=13.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy[asyncio]>=2.0.35",
+    "aiosqlite>=0.20.0",
+    "asyncpg>=0.30.0",
+    "psycopg2-binary>=2.9.10",
+    "alembic>=1.14.0",
+    "litellm>=1.52.0",
+    "faster-whisper>=1.1.0",
+    "edge-tts>=6.1.17",
+    "silero-vad>=5.1.2",
+    "torch>=2.4.0",
+    "numpy>=1.26.0",
+    "httpx>=0.27.2",
+    "langfuse>=2.53.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"evals/*.py" = ["E402"]

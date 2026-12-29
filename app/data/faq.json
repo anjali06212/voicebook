@@ -1,0 +1,126 @@
+{
+  "clinic": {
+    "name": "CarePlus Clinic",
+    "address": "Kollam, Kerala",
+    "phone": "+91 98765 43210",
+    "hours": "Monday through Saturday, 9:00 AM to 8:00 PM IST. Closed on Sundays.",
+    "emergency_notice": "For medical emergencies such as chest pain, severe bleeding, or breathing difficulty, please visit the nearest emergency room or call 108 / 112 immediately.",
+    "payment_methods": "UPI, Card, and Cash accepted at reception.",
+    "cancellation_policy": "Free reschedule or cancellation up to 2 hours before your appointment.",
+    "walk_ins": "Appointments are recommended to minimize waiting time, though same-day outpatient slots can be checked by phone."
+  },
+  "faqs": [
+    {
+      "id": "hours",
+      "keywords": [
+        "hours",
+        "open",
+        "close",
+        "sunday",
+        "saturday",
+        "weekend",
+        "schedule",
+        "timing",
+        "ist"
+      ],
+      "question": "What are your opening hours?",
+      "answer": "CarePlus Clinic in Kollam, Kerala is open Monday through Saturday from 9:00 AM to 8:00 PM IST. We are closed on Sundays."
+    },
+    {
+      "id": "location",
+      "keywords": [
+        "address",
+        "location",
+        "where",
+        "directions",
+        "kollam",
+        "kerala"
+      ],
+      "question": "Where is CarePlus Clinic located?",
+      "answer": "CarePlus Clinic is located in Kollam, Kerala."
+    },
+    {
+      "id": "services_pricing",
+      "keywords": [
+        "service",
+        "services",
+        "price",
+        "cost",
+        "fee",
+        "fees",
+        "how much",
+        "rupees",
+        "consultation",
+        "general",
+        "dermatology",
+        "pediatrics",
+        "cardiology",
+        "checkup"
+      ],
+      "question": "What consultations and prices do you offer?",
+      "answer": "We offer General Consultation (20 min, ₹500) with Dr. Arun Nair, Dermatology Consultation (30 min, ₹700) with Dr. Meera Menon, Pediatrics Consultation (20 min, ₹600) with Dr. Kavya Verma, Cardiology Consultation (30 min, ₹1,000) with Dr. Rajesh Iyer, and Routine Health Checkup (45 min, ₹1,500) with Dr. Arun Nair."
+    },
+    {
+      "id": "cancellation",
+      "keywords": [
+        "cancel",
+        "cancellation",
+        "reschedule",
+        "policy",
+        "late",
+        "change"
+      ],
+      "question": "What is your rescheduling and cancellation policy?",
+      "answer": "We offer free rescheduling or cancellation up to 2 hours before your appointment."
+    },
+    {
+      "id": "payment",
+      "keywords": [
+        "pay",
+        "payment",
+        "upi",
+        "card",
+        "cash",
+        "reception"
+      ],
+      "question": "What payment methods do you accept?",
+      "answer": "We accept UPI, Card, and Cash at clinic reception."
+    },
+    {
+      "id": "doctors_languages",
+      "keywords": [
+        "doctor",
+        "doctors",
+        "specialist",
+        "who",
+        "language",
+        "languages",
+        "malayalam",
+        "hindi",
+        "tamil",
+        "english",
+        "arun",
+        "meera",
+        "kavya",
+        "rajesh"
+      ],
+      "question": "Who are the doctors and what languages do they speak?",
+      "answer": "Our outpatient doctors are Dr. Arun Nair (General Consultation & Routine Health Checkup — English, Malayalam, Hindi), Dr. Meera Menon (Dermatology Consultation — English, Malayalam), Dr. Kavya Verma (Pediatrics Consultation — English, Malayalam, Hindi), and Dr. Rajesh Iyer (Cardiology Consultation — English, Hindi, Tamil)."
+    },
+    {
+      "id": "emergency",
+      "keywords": [
+        "emergency",
+        "chest pain",
+        "bleeding",
+        "breathing",
+        "urgent",
+        "108",
+        "112",
+        "ambulance"
+      ],
+      "question": "What should I do in a medical emergency?",
+      "answer": "For medical emergencies such as chest pain, severe bleeding, or breathing difficulty, please visit the nearest emergency room or call 108 or 112 immediately."
+    }
+  ]
+}
