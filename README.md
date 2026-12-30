@@ -1,5 +1,7 @@
 # VoiceBook — CarePlus Clinic AI Receptionist
 
+📄 **[Read the AI Product Requirements Document (PRD) →](docs/PRD.md)**
+
 VoiceBook is a real-time, phone-style voice and text AI receptionist built for **CarePlus Clinic** (Kollam, Kerala). It combines WebRTC echo-cancelled browser microphone capture, CPU-friendly Silero VAD with instant barge-in cancellation, persistent-connection Deepgram (`en-IN`) / local Faster-Whisper STT, LiteLLM tool-calling (`gemini/gemini-2.5-flash` with thinking disabled for low TTFT), first-clause streaming Edge-TTS / Piper synthesis, and async SQLAlchemy 2.0 + Alembic booking persistence.
 
 > **Safety & Synthetic Data Notice:** VoiceBook uses synthetic doctor, schedule, and booking data (`app/db/seed.py`, `app/data/faq.json`), stores no raw audio by default, does not provide medical diagnoses or prescriptions, and instructs callers with emergency symptoms to call **108 / 112** or visit the nearest emergency room immediately.
